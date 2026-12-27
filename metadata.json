@@ -1,0 +1,6 @@
+{
+  "name": "EduCRM",
+  "description": "Privacy-first higher education admissions CRM with RBAC, device and network validation, unified omnichannel timelines, local RAG assistant, explainable lead scoring, and security monitoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

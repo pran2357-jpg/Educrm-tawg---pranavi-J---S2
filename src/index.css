@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f5f6fa;
+  color: #0f172a;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars for Kanban and data grids */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Browser-level deterrent: disable selection/copying on sensitive student tables while keeping form inputs usable */
+.no-copy-zone {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.no-copy-zone input,
+.no-copy-zone textarea,
+.no-copy-zone select {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Restrict browser printing of student records */
+@media print {
+  .print-restricted-hide {
+    display: none !important;
+  }
+  .print-restricted-notice {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    padding: 3rem;
+    text-align: center;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #0f172a;
+  }
+}
+
+.print-restricted-notice {
+  display: none;
+}
+
